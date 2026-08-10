@@ -1,20 +1,22 @@
 class Aquaform < Formula
   desc "Migration-agnostic engine for Terraform repo migrations"
-  homepage "https://github.com/launchdarkly-labs/aquaform"
-  version "0.2.0"
+  homepage "https://github.com/launchdarkly/aquaform"
+  version "0.2.0-dec134e"
   license "MIT"
 
   # Binary release for macOS ARM64 (Apple Silicon)
   # Intel Macs and Linux would need separate builds - for now this supports M-series Macs
   if Hardware::CPU.arm? && OS.mac?
-    # Use GitHub API URL for internal repo support
-    # Requires HOMEBREW_GITHUB_API_TOKEN to be set to a token with repo access
-    url "https://api.github.com/repos/launchdarkly-labs/aquaform/releases/assets/469909841",
+    # `release.yml` publishes one `build-<sha>` release per push to main, so the asset id and
+    # sha256 below pin one specific main build — bump all three of version/url/sha256 together.
+    # The api.github.com asset URL is what reaches a private repo; it needs
+    # HOMEBREW_GITHUB_API_TOKEN set to a token with repo read access.
+    url "https://api.github.com/repos/launchdarkly/aquaform/releases/assets/509150409",
         headers: ["Accept: application/octet-stream",
                   "Authorization: token #{ENV['HOMEBREW_GITHUB_API_TOKEN']}"]
-    sha256 "006c21a6c795989fb1f75eaa683a0604febe492f863aceac1405d2a18818f838"
+    sha256 "ab58e25a53ff5f8871d607a010e41bd219b263c29f15bce055f342c1df73effc"
   else
-    odie "Binary builds are currently only available for macOS ARM64 (Apple Silicon). For other platforms, please build from source: https://github.com/launchdarkly-labs/aquaform#building"
+    odie "Binary builds are currently only available for macOS ARM64 (Apple Silicon). For other platforms, please build from source: https://github.com/launchdarkly/aquaform#building"
   end
 
   def install
