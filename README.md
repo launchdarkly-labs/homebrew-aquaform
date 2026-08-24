@@ -1,8 +1,18 @@
-# Homebrew Tap for aquaform
+# Homebrew Tap for Aquaform
+
+Aquaform moved to `launchdarkly/dev-tools`. Homebrew reads this tap's
+`tap_migrations.json` and migrates existing installations during update:
 
 ```bash
-brew tap launchdarkly-labs/aquaform
-brew install aquaform
+brew update
+brew upgrade aquaform
 ```
 
-[aquaform](https://github.com/launchdarkly-labs/aquaform) is a migration-agnostic engine for Terraform repo migrations: phase graphs, gates, git/PR delivery, and the declarative plan/replay core.
+## New Installations
+
+```bash
+brew install launchdarkly/dev-tools/aquaform
+```
+
+[Aquaform](https://github.com/launchdarkly/aquaform) explains, proves, and
+coordinates Terraform changes across repositories.
